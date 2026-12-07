@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TerraSpectra | Crop Intelligence</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><nav><div class="brand">🌿 TerraSpectra</div><span>Hyperspectral Crop Intelligence</span></nav>
+<main><section class="hero"><p class="eyebrow">AI • SPECTRAL ANALYSIS • EARLY WARNING</p><h1>Understand crop health<br><em>before symptoms spread.</em></h1>
+<p class="sub">Upload a hyperspectral data cube (.npy), add field conditions, and run the TerraSpectra demonstration pipeline.</p></section>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+<section class="panel"><p class="eyebrow">CHOOSE ANALYSIS MODE</p><h2>Two ways to analyze crops</h2>
+<div class="grid"><div><h3>Plant photo detection</h3><p class="muted">Upload a normal mobile JPG/PNG leaf photo and use the trained RGB image model.</p><a class="back" href="{{ url_for('plant_detect') }}">Open plant detection →</a></div>
+<div><h3>Hyperspectral analysis</h3><p class="muted">Upload a scientific .npy spectral cube for band-based analysis.</p><span class="muted">Continue below ↓</span></div></div></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">ANALYSIS WORKSPACE</p><h2>New crop scan</h2></div><span class="status">{{ "Model ready" if model_ready else "Model not trained" }}</span></div>
+<form method="post" enctype="multipart/form-data">
+<label class="upload"><span class="upload-icon">↥</span><strong>Select hyperspectral cube</strong><small>Accepted: NumPy .npy file · Shape: height × width × spectral bands</small><input type="file" name="cube" accept=".npy" required></label>
+<div class="grid"><label>Temperature (°C)<input type="number" name="temperature" value="25" min="-10" max="60" step="0.1"></label>
+<label>Relative humidity (%)<input type="number" name="humidity" value="65" min="0" max="100" step="1"></label>
+<label>Rainfall (mm, recent)<input type="number" name="rainfall" value="0" min="0" max="500" step="0.1"></label>
+<label>Recent disease history<select name="disease_history"><option value="no">No known history</option><option value="yes">Yes</option></select></label></div>
+<button type="submit">Analyze crop data <span>→</span></button></form></section>
+<section class="note"><strong>Research note</strong><p>The included model uses synthetic demo spectra so the application can be tested immediately. Its labels and confidence are not validated disease diagnoses. Replace the demo training data with labelled, real hyperspectral measurements before research or field use. A normal phone photo is not a hyperspectral cube.</p></section>
+</main><footer>TerraSpectra · Academic prototype · Validate with ground-truth crop data</footer></body></html>
