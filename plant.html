@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plant Disease Detection | TerraSpectra</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><nav><div class="brand">🌿 TerraSpectra</div><a href="/">Hyperspectral analysis ↗</a></nav>
+<main><section class="hero"><p class="eyebrow">RGB IMAGE AI MODULE</p><h1>Plant disease<br><em>detection.</em></h1>
+<p class="sub">Upload a clear leaf photo. The trained image model will classify it using the plant classes in your dataset.</p></section>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">IMAGE ANALYSIS</p><h2>Upload leaf photo</h2></div><span class="status">{{ "Model ready" if model_ready else "Training required" }}</span></div>
+<form method="post" enctype="multipart/form-data">
+<label class="upload"><span class="upload-icon">↥</span><strong>Choose plant leaf image</strong><small>JPG, JPEG, PNG or WEBP · Maximum 8 MB</small><input type="file" name="plant_image" accept=".jpg,.jpeg,.png,.webp" required></label>
+<button type="submit">Detect plant disease <span>→</span></button></form></section>
+<section class="note"><strong>Before first use</strong><p>Train the image model once using a labelled image dataset. Place class folders inside <code>plant_dataset/</code>, then run <code>python train_plant.py</code>. This is an RGB image model, not hyperspectral analysis. Predictions should be verified by an agronomist before treatment.</p></section>
+<a class="back" href="/">← Back to TerraSpectra home</a></main><footer>TerraSpectra · Academic prototype</footer></body></html>
