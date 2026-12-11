@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plant Analysis | TerraSpectra</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><nav><div class="brand">🌿 TerraSpectra</div><a href="{{ url_for('plant_detect') }}">New plant scan ↗</a></nav><main>
+<section class="hero"><p class="eyebrow">RGB IMAGE MODEL RESULT</p><h1>Plant analysis<br><em>summary.</em></h1><p class="sub">Model output for the uploaded leaf photo.</p></section>
+<div class="results"><section class="panel"><img src="{{ image_url }}" alt="Uploaded leaf" style="width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:#081713">
+<p class="eyebrow" style="margin-top:20px">PREDICTED CLASS</p><h2>{{ prediction.replace("___", " — ").replace("_", " ") }}</h2>
+<div class="metric">{{ confidence }}<small>% model confidence</small></div>
+{% if uncertain %}<div class="note"><strong>Low confidence</strong><p>The model is uncertain. Take a clearer photo in daylight and verify the result with an agricultural expert.</p></div>{% endif %}
+</section><section class="panel"><p class="eyebrow">TOP MODEL SCORES</p><h2>Class probabilities</h2>
+{% for name,prob in probabilities %}<div class="prob"><div><span>{{ name.replace("___", " — ").replace("_", " ") }}</span><b>{{ "%.1f"|format(prob*100) }}%</b></div><div class="bar"><i style="width:{{ prob*100 }}%"></i></div></div>{% endfor %}
+<p class="muted">These are model scores, not guaranteed diagnostic probabilities.</p></section></div>
+<section class="note"><strong>Important</strong><p>This prediction depends on the training dataset and image quality. It is not a confirmed diagnosis or pesticide recommendation. Confirm symptoms and treatment with a local agricultural expert.</p></section>
+<a class="back" href="{{ url_for('plant_detect') }}">← Analyze another plant</a></main><footer>TerraSpectra · Academic prototype</footer></body></html>
