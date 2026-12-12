@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analysis | TerraSpectra</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<nav><div class="brand">🌿 TerraSpectra</div><a href="/">New scan ↗</a></nav><main>
+<section class="hero"><p class="eyebrow">SCAN COMPLETE</p><h1>Crop analysis<br><em>summary.</em></h1><p class="sub">Review the model output and field-condition risk indicator below.</p></section>
+<div class="results"><section class="panel"><p class="eyebrow">MODEL CLASSIFICATION · DEMO</p><h2>{{ prediction }}</h2><div class="metric">{{ confidence }}<small>% model confidence</small></div><p class="muted">Input cube: {{ shape[0] }} × {{ shape[1] }} pixels · {{ bands }} spectral bands</p>
+<h3>Class probabilities</h3>{% for name,prob in probabilities %}<div class="prob"><div><span>{{ name }}</span><b>{{ "%.1f"|format(prob*100) }}%</b></div><div class="bar"><i style="width:{{ prob*100 }}%"></i></div></div>{% endfor %}</section>
+<section class="panel"><p class="eyebrow">FIELD CONDITION INDICATOR</p><h2>{{ risk_level }} risk</h2><div class="metric">{{ risk }}<small>/ 100 risk score</small></div><p class="muted">Rule-based screening indicator from the entered temperature, humidity, rainfall and disease history. It is not a validated forecast.</p><h3>Suggested next step</h3><p>{{ advice }}</p></section></div>
+<section class="note"><strong>Important limitation</strong><p>This prototype was trained on synthetic spectra. The classification is only a software demonstration, not a real crop diagnosis. Validate with real labelled hyperspectral data and local agronomy expertise before making farming decisions.</p></section>
+<a class="back" href="/">← Analyze another cube</a></main><footer>TerraSpectra · Academic prototype</footer></body></html>
